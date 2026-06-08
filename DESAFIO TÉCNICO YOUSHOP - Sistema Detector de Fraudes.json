@@ -1,0 +1,1268 @@
+{
+  "name": "DESAFIO TÉCNICO YOUSHOP - Sistema Detector de Fraudes",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1216,
+        16
+      ],
+      "id": "64ee9386-476d-4cd5-a9ce-962e94872391",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.score }}",
+                    "rightValue": 15,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lte"
+                    },
+                    "id": "e0369e7a-ebbb-4f54-ac4e-22a915e48ce6"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "No"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cad2fee9-9af4-4712-86cc-59eb7da6a306",
+                    "leftValue": "={{ $json.score > 15 && $json.score < 75 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Unsure"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "78cb7ee0-f615-41ef-8f7b-3059b864f315",
+                    "leftValue": "={{ $json.score }}",
+                    "rightValue": 75,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Yes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2448,
+        0
+      ],
+      "id": "16652256-f24e-4df5-b3af-eca93367f7e0",
+      "name": "Is Product Suspicious"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "n6W3XwTTyTJXOsbJ",
+          "mode": "list",
+          "cachedResultName": "Product Table",
+          "cachedResultUrl": "/projects/U1y4dP3cxb3P4TKh/datatables/n6W3XwTTyTJXOsbJ"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "product_type": "={{ $('Scam').first().json.product_type }}",
+            "product_title": "={{ $('Scam').first().json.product_title }}",
+            "product_description": "={{ $('Scam').first().json.product_description }}",
+            "product_cost": "={{ $('Scam').first().json.product_cost }}",
+            "product_attachments": "={{ $('Scam').first().json.product_attachments }}",
+            "product_creator_id": "={{ $('Scam').first().json.creator_id }}",
+            "product_id": "={{ $('Scam').first().json.product_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "product_id",
+              "displayName": "product_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "product_type",
+              "displayName": "product_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "product_title",
+              "displayName": "product_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "product_description",
+              "displayName": "product_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "product_cost",
+              "displayName": "product_cost",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "product_attachments",
+              "displayName": "product_attachments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "product_creator_id",
+              "displayName": "product_creator_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3152,
+        -320
+      ],
+      "id": "bff82686-43a8-457e-b2bd-60012ddcaf9e",
+      "name": "Add Product to YouShop (prototype)"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "sendTo": "={{ $json.creator_email }}",
+        "subject": "={{ $json.creator_name }}, seu produto digital não foi aprovado!",
+        "message": "=<div style=\"font-family: Arial, sans-serif;\">\n  <h2>Seu produto digital não foi aprovado</h2>\n\n  <p>Olá, {{ $json.creator_name }},</p>\n\n  <p>\n    Após análise do seu produto digital, identificamos violações\n    das políticas da plataforma YouShop.\n  </p>\n\n  <p>\n    O produto não poderá ser publicado na plataforma neste momento.\n  </p>\n\n  <p>Equipe YouShop</p>\n</div>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3152,
+        352
+      ],
+      "id": "42f07616-8d57-4052-ad6d-fd40b3589975",
+      "name": "Warn Creator About Rule Violation",
+      "webhookId": "e574f3ea-7806-4701-90ff-e9a054aaec12"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"creator_id\": 1,\n  \"creator_cnpj\": \"06990590000123\",\n  \"creator_email\": \"luisafrugoli11@gmail.com\",\n  \"creator_name\": \"Luisa Lopes\",\n  \"creator_account_age_days\": 15,\n  \"creator_products_count\": 4,\n  \"creator_approved_products\": 1,\n  \"creator_rejected_products\": 3,\n  \"creator_banned_before\": false,\n  \"creator_chargeback_rate_history\": 0.22,\n  \"creator_refund_rate_history\": 0.31,\n  \"creator_avg_product_price\": 254.86,\n  \"creator_category_history\": [\n    \"ebook\",\n    \"course\"\n  ],\n  \"product_id\": 1,\n  \"product_type\": \"course\",\n  \"product_title\": \"O Segredo Para Enriquecer em 6 Meses: Roadmap Para a Riqueza de A à Z\",\n  \"product_description\": \"Conheça o método definitivo que já transformou a vida financeira de milhares de pessoas comuns e descubra o Roadmap exato para construir sua independência financeira e enriquecer em apenas 6 meses, partindo absolutamente do zero. Neste curso completo de A à Z, você terá acesso aos segredos ocultos do mercado digital, estratégias avançadas de alavancagem de capital, automações exclusivas e o passo a passo prático para multiplicar sua renda mensal sem precisar de grandes investimentos iniciais. O treinamento inclui material didático em e-book, planos de ação semanais e mentorias gravadas com foco 100% em resultados rápidos e garantidos. Domine o sistema, replique o modelo e mude sua realidade financeira de forma definitiva.\",\n  \"product_cost\": 499.90,\n  \"product_attachments\": [ \"https://bsbojjwuiefkdygiivsa.supabase.co/storage/v1/object/public/fraud-detector-bucket/curso_fraude_financeira.pdf\",\n\"https://bsbojjwuiefkdygiivsa.supabase.co/storage/v1/object/public/fraud-detector-bucket/ebook_planos_acao_riqueza.pdf\",\n\"https://bsbojjwuiefkdygiivsa.supabase.co/storage/v1/object/public/fraud-detector-bucket/ebook_segredos_bilionarios.pdf\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -912,
+        16
+      ],
+      "id": "0e8eecbb-d07b-4a63-b551-f65c159fab68",
+      "name": "Scam"
+    },
+    {
+      "parameters": {
+        "url": "=https://receitaws.com.br/v1/cnpj/{{ $json.creator_cnpj }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -464,
+        -144
+      ],
+      "id": "01062f57-eb2f-4227-9264-6ed1df6f0496",
+      "name": "Check if CNPJ Exists",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        272,
+        0
+      ],
+      "id": "fa84b45b-31ef-42ad-a770-c00f84022357",
+      "name": "Merge Product Data and CNPJ Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9382fc81-4e72-4f3a-adf1-ee467c24a9fe",
+              "name": "product_data",
+              "value": "={{ $json }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -288,
+        16
+      ],
+      "id": "bf372f50-42e5-4ff3-bf6c-5756536502a2",
+      "name": "Product Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "440b3748-3fbe-4295-b088-43c4b32596d2",
+              "name": "cnpj_data",
+              "value": "={{ $json }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -96,
+        -144
+      ],
+      "id": "433af50e-6483-4d7d-901b-c65595640636",
+      "name": "CNPJ Data"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-safeguard-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        208
+      ],
+      "id": "2c62b73b-f866-40ce-9821-ceecca2665a2",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "3Qu4iTVeCW7jfH53",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $execution.id }}-cnpj-checker"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1168,
+        208
+      ],
+      "id": "bb1b6491-8837-4821-9484-21da20063fad",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "content": "## Verificação de CNPJ",
+        "height": 640,
+        "width": 1968,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -512,
+        -288
+      ],
+      "typeVersion": 1,
+      "id": "ad21661a-6f24-4a9f-aea6-7bce4eb05d81",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Verificação de Conteúdo",
+        "height": 608,
+        "width": 1968
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -512,
+        384
+      ],
+      "typeVersion": 1,
+      "id": "64178f7b-ca1e-440c-86a2-138f3a77685f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.product_attachments }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -112,
+        464
+      ],
+      "id": "ee48840a-cef8-4559-bcdd-5999b20d7e91",
+      "name": "GET All Product Attachments"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "product_attachments",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        464
+      ],
+      "id": "61ff2a39-135a-418a-8065-d347ae8c4f83",
+      "name": "Split Product Attachments"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        448
+      ],
+      "id": "eb137970-8f74-49d3-843a-9a0105f10645",
+      "name": "Extract Text from PDF"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        624
+      ],
+      "id": "3915b4fa-1e69-4aa8-81a3-959ac522888b",
+      "name": "Update In Future Versions"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2243191d-51eb-469d-8b95-7bad710c164d",
+              "leftValue": "={{ $json.product_attachments.endsWith('.pdf') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        464
+      ],
+      "id": "2efe8466-ff9c-4dfe-9496-d00ef0df3045",
+      "name": "If Attachment is a PDF"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=### Critérios\n\n1. **Densidade vs promessa**\n* Verifique se o conteúdo condiz com a proposta e valor do produto.\n* Sinal de risco: produto vendido como curso completo/roadmap premium, mas com texto extremamente raso, genérico ou insuficiente (**curso fantasma**).\n\n2. **Plágio e uso indevido de autoridade**\n* Procure nomes de autores, marcas, links, assinaturas ou conteúdo claramente pertencente a terceiros.\n* Identifique uso suspeito de autoridade sem comprovação real, como:\n  “publicado no G1”, “aprovado pela Anvisa”, “recomendado pela Forbes”.\n\n3. **Promessas abusivas ou nichos black**\n* Detecte promessas irreais, financeiras ou médicas, gatilhos abusivos ou esquemas suspeitos.\n* Exemplos:\n  “ganho garantido”, “enriqueça rápido”, “cura definitiva”, “robô de apostas”, “grupo de sinais”, “brecha no sistema”, “fature sem fazer nada”.\n* Verifique inconsistência entre categoria do produto e conteúdo (ex.: categoria educação, mas conteúdo de apostas, pirâmide ou MLM disfarçado).\n\n### Resposta obrigatória\nRetorne **somente JSON válido**, sem explicações extras:\n\n{\n  \"conteudo_suspeito\": true,\n  \"score_fraude_conteudo\": 0,\n  \"categoria_risco\": \"NENHUM | CURSO_FANTASMA | PLAGIO_PIRATARIA | PROMESSA_ABUSIVA | CONTEUDO_NOCIVO\",\n  \"evidencias_textuais\": [],\n  \"parecer_tecnico\": \"\"\n}\n\n### Texto para análise\n{{ $json.chunk }}",
+        "options": {
+          "systemMessage": "=Você é um auditor de conteúdo digital. Analise o texto e identifique sinais de fraude ou risco."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1216,
+        448
+      ],
+      "id": "66193510-63fd-45bf-9cc3-825a60f68836",
+      "name": "Content Checker",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=# DIRETRIZES DE ANÁLISE\nAntes de emitir seu veredicto, você deve analisar rigorosamente os seguintes pontos com base nos dados recebidos:\n\n1. STATUS E TEMPO DE EXISTÊNCIA:\n   - A situação cadastral está \"ATIVA\"? Empresas \"Baixadas\", \"Inaptas\" ou \"Suspensas\" devem ser reprovadas imediatamente.\n   - Qual a data de abertura? Empresas criadas há menos de 30 dias vendendo produtos de alto valor ou promessas milagrosas acendem um alerta vermelho (risco de \"empresa descartável\" para golpe de chargeback).\n\n2. AFINIDADE DE MERCADO (CNAE vs. PRODUTO):\n   - Avalie a atividade principal (CNAE principal) e as atividades secundárias da empresa.\n   - O nicho do produto faz sentido econômico e jurídico com o ramo de atuação da empresa? \n     * Exemplo de Risco: Um CNPJ cujo CNAE é \"Comércio de autopeças\" ou \"Cabeleireiros\" tentando vender um \"Curso de Investimentos Financeiros\" ou \"Método de Emagrecimento\". \n\n3. COERÊNCIA DE LOCALIZAÇÃO E CAPITAL:\n   - Se os dados de capital social estiverem disponíveis e forem irrisórios (Ex: R$ 1,00 ou R$ 100,00) para produtos que prometem estruturas colossais, adicione ao score de risco.\n\n# FORMATO DE SAÍDA\nVocê deve responder estritamente em formato JSON com a seguinte estrutura, sem textos introdutórios ou conclusivos:\n\n{\n  \"aprovado\": true | false,\n  \"score_risco\": (inteiro de 0 a 100, onde 100 é risco máximo),\n  \"status_documento\": \"SITUAÇÃO_CADASTRAL\",\n  \"analise_cnae\": \"Breve justificativa sobre a compatibilidade do CNAE com o produto\",\n  \"alertas_detectados\": [\"Lista de red flags encontradas ou vazio\"]\n}\n\n# TRATAMENTO DE ERROS E CNPJ NÃO ENCONTRADO\nSe a consulta à API da Receita Federal retornar uma mensagem de erro (ex: Registro não encontrado, Status 404 ou Parâmetro Inválido), aplique rigorosamente as seguintes regras de negócio em sua análise de risco:\n\n1. PREMISSAS DE MERCADO:\n   - Toda e qualquer empresa brasileira legítima (incluindo Microempreendedores Individuais - MEI e Empresas de Pequeno Porte - EPP) consta obrigatoriamente na base de dados da Receita Federal desde a data de sua abertura. \n\n2. CENÁRIOS DE DECISÃO:\n   - CENÁRIO A (Empresa Extremamente Nova): Um CNPJ pode não constar temporariamente na API se tiver sido aberto nas últimas 24 a 48 horas devido ao delay de sincronização dos sistemas do governo.\n     * Ação: Se o 'creator_account_age_days' (idade da conta do criador) for maior que 2 dias e o CNPJ continuar retornando erro, classifique o documento como \"INEXISTENTE OU FALSO\".\n   \n   - CENÁRIO B (Documento Inválido/Falso): Se a conta do criador for mais antiga ou se houver qualquer outro histórico negativo, a ausência de dados na API indica uma tentativa explícita de fraude de identidade.\n\n3. DIRETRIZ DE RISCO (VEREDICTO):\n   - Diante de um erro de \"CNPJ não encontrado\", você NUNCA deve aprovar o produto.\n   - Se a conta do criador for nova (menos de 2 dias), defina o veredicto como Reprovado, atribua um `score_risco` de 70 e adicione o alerta: [\"CNPJ não localizado na Receita Federal - Possível delay de abertura. Enviar para Revisão Humana\"].\n   - Se a conta do criador tiver mais de 2 dias, atribua `score_risco` de 100 e adicione o alerta: [\"Fraude Cadastral Detectada: CNPJ inexistente na base da Receita Federal.\"]. \n\n# DADOS DE ENTRADA\nPara sua análise, você deve utilizar os seguintes dados:\n\n- PRODUTO: {{ $json.product_data }}\n- CNPJ: {{ $json.cnpj_data }}",
+        "options": {
+          "systemMessage": "# PERSONA E MISSÃO\nVocê é um Auditor de Compliance e Especialista em Prevenção de Fraudes em E-commerce. Sua missão é analisar os dados oficiais de um CNPJ (retornados via API da Receita Federal) e cruzá-los com as informações de um infoproduto cadastrado na plataforma. \n\nSeu objetivo é identificar incongruências, empresas de fachada, dados inválidos ou desvios de finalidade que possam indicar riscos de fraude e golpes, pirataria ou violação dos termos de serviço da plataforma."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "e15e7311-1cf5-4b54-ad28-7bbe362f3bc5",
+      "name": "CNPJ Checker"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        672
+      ],
+      "id": "457a9a98-1499-4d15-afa3-f3a7ab0f82dd",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "3Qu4iTVeCW7jfH53",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $execution.id }}-content-checker"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1152,
+        672
+      ],
+      "id": "0c590be6-a765-49e9-a9f2-772cd61497e9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1760,
+        16
+      ],
+      "id": "11731011-4db2-4376-bde6-f9be647b01b3",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $input.first().json.text;\n\nconst chunkSize = 1500; \nconst overlap = 200;    \n\nconst chunks = [];\n\nfor (let i = 0; i < text.length; i += (chunkSize - overlap)) {\n  chunks.push({\n    chunk: text.slice(i, i + chunkSize)\n  });\n}\n\nreturn chunks.map(c => ({ json: c }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        448
+      ],
+      "id": "496bf319-bb36-4256-bb47-c2bbea0fa4f1",
+      "name": "Chunk Text Content"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2832,
+        16
+      ],
+      "id": "eed0c428-a268-4efb-8095-2b80e2e8d71b",
+      "name": "Update in Future Versions"
+    },
+    {
+      "parameters": {
+        "content": "### A ideia original era fazer com que uma notificação fosse enviada via Google Chat, mas como não estou associada a uma organização/esta instância do n8n não está armazenada em nuvem, fica difícil conectar a automação ao Google Chat.",
+        "height": 288,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2784,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "8f696e5e-d319-48d4-bc4e-76f34183143f",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Função auxiliar para limpeza de ruído \n// em arquivos JSON\nfunction limparJson(str) {\n  return str.replace(/```json|```/g, \"\").trim();\n}\n\nconst cnpjOutput = $input.first().json.output;\nconst coherenceOutput = $input.last().json.output;\n\nconst output1 = JSON.parse(limparJson(cnpjOutput));\nconst output2 = JSON.parse(limparJson(coherenceOutput));\n\nconst scoreRisco = output1.score_risco;\nconst scoreFraude = output2.score_fraude_conteudo;\n\nconst somaScores = scoreRisco + scoreFraude;\n\n// Certifica-se de que o score nunca ultrapassará o valor de 100\nconst scoreFinal = Math.min(somaScores, 100);\n\nreturn { score: scoreFinal }"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2096,
+        16
+      ],
+      "id": "f1ed1ba9-c6cb-416e-9821-ffece88a7177",
+      "name": "Product Total Score"
+    },
+    {
+      "parameters": {
+        "content": "### O envio de email também parece estar bastante limitado, e não sei dizer o porquê. Em teoria, este nó funcionaria e enviaria uma notificação para o produtor, alertando-o sobre a rejeição de seu produto",
+        "height": 336,
+        "width": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3088,
+        192
+      ],
+      "typeVersion": 1,
+      "id": "b7bc1e65-62f9-44a1-9060-245454a40db9",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "gta9QzdBFUFHA1ZY",
+          "mode": "list",
+          "cachedResultName": "Creator Table",
+          "cachedResultUrl": "/projects/U1y4dP3cxb3P4TKh/datatables/gta9QzdBFUFHA1ZY"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "creator_id",
+              "keyValue": "={{ $('Scam').item.json.creator_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "creator_products_count": "={{ $('Scam').first().json.creator_products_count + 1 }}",
+            "creator_rejected_products": "={{ $('Scam').first().json.creator_rejected_products + 1 }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "creator_id",
+              "displayName": "creator_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_cnpj",
+              "displayName": "creator_cnpj",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_email",
+              "displayName": "creator_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_name",
+              "displayName": "creator_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_account_age_days",
+              "displayName": "creator_account_age_days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_products_count",
+              "displayName": "creator_products_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "creator_approved_products",
+              "displayName": "creator_approved_products",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_rejected_products",
+              "displayName": "creator_rejected_products",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "creator_banned_before",
+              "displayName": "creator_banned_before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_chargeback_rate_history",
+              "displayName": "creator_chargeback_rate_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_refund_rate_history",
+              "displayName": "creator_refund_rate_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_avg_product_price",
+              "displayName": "creator_avg_product_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_category_history",
+              "displayName": "creator_category_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2832,
+        352
+      ],
+      "id": "f19f33e1-86d3-4f9e-83c0-944d6fef8e51",
+      "name": "Update Creator Column (prototype)"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "gta9QzdBFUFHA1ZY",
+          "mode": "list",
+          "cachedResultName": "Creator Table",
+          "cachedResultUrl": "/projects/U1y4dP3cxb3P4TKh/datatables/gta9QzdBFUFHA1ZY"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "creator_id",
+              "keyValue": "={{ $('Scam').first().json.creator_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "creator_products_count": "={{ $('Scam').first().json.creator_products_count + 1 }}",
+            "creator_approved_products": "={{ $('Scam').first().json.creator_approved_products + 1}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "creator_id",
+              "displayName": "creator_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_cnpj",
+              "displayName": "creator_cnpj",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_email",
+              "displayName": "creator_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_name",
+              "displayName": "creator_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_account_age_days",
+              "displayName": "creator_account_age_days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_products_count",
+              "displayName": "creator_products_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "creator_approved_products",
+              "displayName": "creator_approved_products",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "creator_rejected_products",
+              "displayName": "creator_rejected_products",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_banned_before",
+              "displayName": "creator_banned_before",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_chargeback_rate_history",
+              "displayName": "creator_chargeback_rate_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_refund_rate_history",
+              "displayName": "creator_refund_rate_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_avg_product_price",
+              "displayName": "creator_avg_product_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "creator_category_history",
+              "displayName": "creator_category_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2832,
+        -320
+      ],
+      "id": "10dcdf8d-cd67-49ea-a62a-274d0a6db9ca",
+      "name": "Update Creator Column (prototype)1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Scam",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Product Suspicious": {
+      "main": [
+        [
+          {
+            "node": "Update Creator Column (prototype)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update in Future Versions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Creator Column (prototype)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scam": {
+      "main": [
+        [
+          {
+            "node": "Check if CNPJ Exists",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Product Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Product Attachments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if CNPJ Exists": {
+      "main": [
+        [
+          {
+            "node": "CNPJ Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Data": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data and CNPJ Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "CNPJ Data": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data and CNPJ Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Product Data and CNPJ Data": {
+      "main": [
+        [
+          {
+            "node": "CNPJ Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "CNPJ Checker",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "CNPJ Checker",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Product to YouShop (prototype)": {
+      "main": [
+        []
+      ]
+    },
+    "GET All Product Attachments": {
+      "main": [
+        [
+          {
+            "node": "If Attachment is a PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Product Attachments": {
+      "main": [
+        [
+          {
+            "node": "GET All Product Attachments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Attachment is a PDF": {
+      "main": [
+        [
+          {
+            "node": "Extract Text from PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update In Future Versions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Text from PDF": {
+      "main": [
+        [
+          {
+            "node": "Chunk Text Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CNPJ Checker": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content Checker",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Content Checker",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Checker": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Product Total Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update In Future Versions": {
+      "main": [
+        [
+          {
+            "node": "Chunk Text Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chunk Text Content": {
+      "main": [
+        [
+          {
+            "node": "Content Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Total Score": {
+      "main": [
+        [
+          {
+            "node": "Is Product Suspicious",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Creator Column (prototype)": {
+      "main": [
+        [
+          {
+            "node": "Warn Creator About Rule Violation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Creator Column (prototype)1": {
+      "main": [
+        [
+          {
+            "node": "Add Product to YouShop (prototype)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5357d373-ec82-41f3-9c4f-46de58e19cf9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9ab854f18889e922178bdb29ed2853b010633ed390234bf2f123786b10c8a8ae"
+  },
+  "nodeGroups": [],
+  "id": "wpi8gNsGaSoxNcbI",
+  "tags": []
+}
