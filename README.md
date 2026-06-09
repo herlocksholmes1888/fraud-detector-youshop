@@ -260,6 +260,149 @@ Isso reduz falsos positivos e aumenta a capacidade de detectar golpes sofisticad
 
 ---
 
+## 🚀 Instalando e Testando Localmente
+
+Este projeto foi desenvolvido utilizando **n8n**, portanto o fluxo pode ser executado localmente através de uma instância do n8n. 
+
+Caso você possua acesso a uma instância n8n em Cloud, é possível acessá-la e importar o arquivo .json presente neste repositório. Caso não tenha acesso a uma instância Cloud, é necessário passar pelo processo de instalação local.
+
+### Pré-requisitos
+
+Antes de começar, você precisará ter instalado:
+
+* **Node.js** (versão 18+ recomendada)
+* **n8n**
+* Conta/API key da **Groq**
+
+---
+
+### 1. Instalar o n8n
+
+Via npm:
+
+```bash
+npm install n8n -g
+```
+
+Ou utilizando Docker:
+
+```bash
+docker run -it --rm \
+-p 5678:5678 \
+-v ~/.n8n:/home/node/.n8n \
+docker.n8n.io/n8nio/n8n
+```
+
+---
+
+### 2. Clonar o repositório
+
+```bash
+git clone https://github.com/herlocksholmes1888/fraud-detector-youshop.git
+
+cd fraud-detector-youshop
+```
+
+---
+
+### 3. Iniciar o n8n
+
+No terminal:
+
+```bash
+n8n start
+```
+
+Após iniciar, abra no navegador:
+
+```txt
+http://localhost:5678
+```
+
+---
+
+### 4. Importar o Workflow
+
+Dentro do painel do n8n:
+
+1. Clique em **Import from File**
+2. Selecione o arquivo:
+
+```txt
+DESAFIO TÉCNICO YOUSHOP - Sistema Detector de Fraudes.json
+```
+
+3. Aguarde o carregamento do fluxo.
+
+---
+
+### 5. Configurar as credenciais
+
+O workflow utiliza integrações externas e será necessário configurar as credenciais manualmente.
+
+#### Groq API
+
+Crie uma credencial para uso dos modelos LLM:
+
+* `openai/gpt-oss-safeguard-20b`
+* `llama-3.3-70b-versatile`
+
+Adicione sua **API Key da Groq** nos nós correspondentes.
+
+#### Gmail API
+
+Crie um projeto no [Google Cloud Console](https://console.cloud.google.com) e acompanhe o passo a passo descrito [aqui](https://www.youtube.com/watch?v=FBGtpWMTppw) para criar suas credenciais. 
+
+---
+
+### 6. Executar o Workflow
+
+Com tudo configurado:
+
+1. Abra o workflow importado
+2. Clique em **Execute Workflow**
+3. Envie um payload de teste para simular um produto
+
+Exemplo de entrada disponível no fluxo:
+
+```json
+{
+  "creator_cnpj": "06990590000123",
+  "creator_name": "Luisa Lopes",
+  "product_type": "course",
+  "product_title": "O Segredo Para Enriquecer em 6 Meses",
+  "product_cost": 499.90,
+  "product_attachments": [
+    "arquivo1.pdf"
+  ]
+}
+```
+
+Esta entrada simula o comportamento de um Webhook.
+
+---
+
+### 7. Observações importantes
+
+* O projeto foi desenvolvido para rodar **localmente (localhost)**.
+* Algumas integrações externas podem exigir ajustes dependendo da versão do n8n utilizada.
+* O fluxo ainda não possui **Webhook Trigger**, então a execução acontece manualmente dentro do editor do n8n.
+* Certifique-se de que os arquivos PDF usados nos testes estejam acessíveis ao fluxo para download e extração de texto.
+
+### Possíveis problemas
+
+**Erro de credenciais**
+→ Verifique se as chaves da Groq e Gmail API foram configuradas corretamente.
+
+**Workflow não importa**
+→ Confira se está utilizando uma versão recente do n8n.
+
+**Falha na análise de PDFs**
+→ Valide se o anexo está acessível e em formato PDF legível.
+→ Verifique se o PDF está disponível em um link público. Os PDFs disponíveis no exemplo mock estão em um bucket público do Supabase. 
+
+---
+
 ## 👩‍💻 Autora
 
 Projeto desenvolvido como desafio técnico para a **YouShop** por **Luisa Lopes** (herlocksholmes1888) @ 2026.
